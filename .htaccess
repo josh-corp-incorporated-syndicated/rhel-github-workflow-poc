@@ -1,0 +1,26 @@
+# ----------------------------------------------------------------------
+# Baseline Security & Environment Configurations
+# ----------------------------------------------------------------------
+
+# Prevent directory browsing (shows a 403 Forbidden instead of listing your files)
+Options -Indexes
+
+# Set the default timezone for the server environment
+SetEnv TZ America/New_York
+
+# ----------------------------------------------------------------------
+# Rewrite Engine Rules
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    # Turn on the rewriting engine
+    RewriteEngine On
+
+    # Set the base URL path for rewrites (root of the vhost)
+    RewriteBase /
+
+    # 1. Map /josh to josh.php
+    # [NC] means case-insensitive (/JOSH works too)
+    # [L] means "Last rule" - stop processing rules if this matches
+    RewriteRule ^josh$ josh.php [NC,L]
+
+</IfModule>

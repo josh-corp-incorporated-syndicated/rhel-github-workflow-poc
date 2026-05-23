@@ -1,0 +1,16 @@
+# IDE and Editor Directories
+.vscode/
+.idea/
+*.swp
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+# Log Files
+*.log
+error_log
+
+# Environment Variables (Crucial for future production stages)
+.env
+.env.*
