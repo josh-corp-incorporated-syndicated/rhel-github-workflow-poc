@@ -1,0 +1,21 @@
+name: Deploy LAMP POC to RHEL
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Sync Files to Apache Web Root
+        run: |
+          rsync -avz --delete ./ /var/www/html/ \
+          --exclude='.git/' \
+          --exclude='.github/' \
+          --exclude='.gitignore'
